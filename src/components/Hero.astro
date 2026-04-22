@@ -1,0 +1,36 @@
+---
+import { marked } from 'marked';
+import type { Hero as HeroProps } from '../types';
+import Button from './Button.astro';
+import CustomImage from './CustomImage.astro';
+type Props = HeroProps;
+const { title, image, text, actions } = Astro.props;
+---
+{
+    (title || image?.src || text || (actions && actions.length > 0)) && (
+        <section class="mb-0 flex w-full flex-col gap-6 pb-10 sm:pb-16 border-b-2" style="border-color: #e63946;">
+            {title && <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>}
+            {image?.src && (
+                <figure>
+                    <CustomImage
+                        class="w-full"
+                        {...image}
+                        widths={[480, 640, 768, 1024, 1536]}
+                        sizes="(min-width: 832px) 768px, calc(100vw - 32px)"
+                        fetchpriority="high"
+                        loading="eager"
+                    />
+                    {image.caption && <figcaption class="mt-1.5 text-xs sm:text-sm">{image.caption}</figcaption>}
+                </figure>
+            )}
+            {text && <div class="prose prose-xl sm:prose-2xl max-w-none" set:html={marked.parse(text)} />}
+            {actions && actions.length > 0 && (
+                <div class="flex flex-wrap gap-4">
+                    {actions.map((action) => (
+                        <Button href={action.href}>{action.text}</Button>
+                    ))}
+                </div>
+            )}
+        </section>
+    )
+}

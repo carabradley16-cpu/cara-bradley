@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Button from '../components/Button.astro';
+import Hero from '../components/Hero.astro';
+import PostPreview from '../components/PostPreview.astro';
+import siteConfig from '../data/site-config';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sortItemsByDateDesc } from '../utils/data-utils';
+
+const posts = (await getCollection('blog')).sort(sortItemsByDateDesc);
+const featuredPosts = posts.filter(({ data }) => data.isFeatured);
+---
+
+<BaseLayout description={siteConfig.description}>
+    <Hero {...siteConfig.hero} />
+
+    <!-- Writing Section -->
+    {
+        featuredPosts?.length > 0 && (
+            <div class="mb-16 sm:mb-24">
+                <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">Writing</h2>
+                {featuredPosts.map((post) => (
+                    <PostPreview post={post} class="mb-10 sm:mb-12" headingLevel="h3" />
+                ))}
+                <div class="mt-12 sm:mt-16">
+                    <Button href="/blog">View All Posts</Button>
+                </div>
+            </div>
+        )
+    }
+
+    <!-- Speaking Section -->
+    <div class="mb-16 sm:mb-24">
+        <h2 class="mb-6 font-serif text-xl italic sm:text-2xl">Speaking</h2>
+        <p class="mb-4 text-lg">I speak about midlife as a powerful stage of life and work -- one that can bring more confidence, clarity, and purpose.</p>
+        <p class="mb-8 text-lg">My talks also address menopause and the real changes happening in body and mind, with practical tools that support both well-being and performance.</p>
+        <Button href="/speaking">Learn about speaking</Button>
+    </div>
+
+    <!-- Coaching Section -->
+    <div class="mb-16 sm:mb-24">
+        <h2 class="mb-6 font-serif text-xl italic sm:text-2xl">Coaching</h2>
+        <p class="mb-4 text-lg">You know what needs to change. You are just not doing it consistently.</p>
+        <p class="mb-4 text-lg">That is where coaching starts.</p>
+        <p class="mb-4 text-lg">I help people stop overthinking, break old patterns, and follow through on what matters.</p>
+        <p class="mb-8 text-lg">You change how you feel by changing what you do.</p>
+        <Button href="/coaching">Explore coaching</Button>
+    </div>
+
+    <!-- Book Section -->
+    <div class="mb-16 sm:mb-24">
+        <h2 class="mb-6 font-serif text-xl italic sm:text-2xl">Book</h2>
+        <p class="mb-4 text-lg">I am the author of <em>On The Verge</em>, a book about waking up, showing up, and feeling more alive.</p>
+        <p class="mb-8 text-lg">The ideas in it still shape how I write, speak, and coach today.</p>
+        <Button href="/about">About the book</Button>
+    </div>
+
+    <!-- Start Here Section -->
+    <div class="mb-16 sm:mb-24">
+        <h2 class="mb-6 font-serif text-xl italic sm:text-2xl">Start Here</h2>
+        <p class="mb-8 text-lg">Sparks are one-minute wake-up calls to help you feel more clear and grounded in a chaotic world.</p>
+        <form action="https://carabradley.substack.com/subscribe" method="get" target="_blank" class="flex flex-col sm:flex-row gap-4">
+            <input type="email" name="email" required placeholder="Your email address" class="flex-1 px-4 py-2 border border-current bg-transparent text-inherit focus:outline-none" />
+            <button type="submit" class="px-6 py-2 border border-current hover:bg-black hover:text-white transition-colors">Subscribe</button>
+        </form>
+    </div>
+
+</BaseLayout>

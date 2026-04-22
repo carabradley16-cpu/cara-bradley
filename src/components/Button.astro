@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type AnchorProps = HTMLAttributes<'a'> & { href: string; type?: never };
+type ButtonProps = HTMLAttributes<'button'> & { href?: never };
+type Props = ButtonProps | AnchorProps;
+const { href, class: className, ...rest } = Astro.props;
+const buttonClasses =
+    'inline-flex items-center justify-center px-5 py-1.5 font-serif font-bold leading-tight text-white bg-[#e63946] border border-[#e63946] rounded-full transition-colors hover:bg-[#c1121f]';
+---
+{
+    href ? (
+        <a href={href} class:list={[buttonClasses, className]} {...rest}>
+            <slot />
+        </a>
+    ) : (
+        <button class:list={[buttonClasses, 'cursor-pointer', className]} {...rest}>
+            <slot />
+        </button>
+    )
+}

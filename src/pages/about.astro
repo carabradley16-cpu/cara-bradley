@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import aboutImage from '../assets/images/about.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description="Cara Bradley — mind-body teacher, author of On The Verge, and keynote speaker with 40 years of experience coaching high performers." showHeader={false}>
+    <div class="mx-auto w-full max-w-3xl px-4 md:px-8">
+
+        <h1 class="font-serif text-3xl font-bold sm:text-5xl mb-10" style="color: #e63946;">About</h1>
+
+        <Image
+            src={aboutImage}
+            alt="Cara Bradley"
+            width={240}
+            height={300}
+            style="float: right; margin: 0 0 1.5rem 2rem; border: 3px solid #e63946;"
+        />
+
+        <p class="text-lg mb-4">I've spent four decades in the mind-body space teaching mental and physical practices. My work has always been driven by a deep curiosity about what helps us feel more energized, engaged, and fully alive.</p>
+
+        <p class="text-lg mb-4">I've learned that freedom and joy do not come from doing more. They come from waking up from the stories, beliefs, and patterns we accumulate over a lifetime, and experiencing ourselves as already whole and free.</p>
+
+        <p class="text-lg mb-4">That process of awakening shapes everything I do.</p>
+
+        <p class="text-lg mb-4">I've also been an entrepreneur my entire life, building and selling multiple wellness businesses, including Verge Yoga Center, which I founded and led for 18 years. That chapter taught me a great deal about leadership, resilience, and what it takes to stay steady through change and uncertainty.</p>
+
+        <p class="text-lg mb-4">Some other highlights from my long career include being named one of the most powerful women in mindfulness by Mindful magazine, writing <a href="/book" style="color: #e63946;"><em>On The Verge: Wake Up, Show Up, and Shine</em></a>, serving as the mental strength coach for Villanova football's national championship team, and traveling the world as a pro skater for Team Rollerblade.</p>
+
+        <p class="text-lg mb-4">My current creative focus is writing Sparks, short morning reminders to help people feel clearer, more grounded, and more confident.</p>
+
+        <p class="text-lg mb-10">These days, when I'm not working, you'll find me doing CrossFit, playing pickleball, hiking, walking on the beach, or taking road trips in my van. I've been married to my husband Brian for over 30 years. We have two grown daughters, and I live and write from a cottage on the coast of Maine.</p>
+
+        <div style="clear: both;"></div>
+
+        <!-- Credentials -->
+        <div class="mt-12 border-t-2 pt-10" style="border-color: #e63946;">
+            <h2 class="font-serif text-xl font-bold sm:text-2xl mb-6">Certifications</h2>
+            <ul class="text-lg space-y-2 list-disc pl-6">
+                <li>National Board Certified Health &amp; Wellness Coach (NBC-HWC)</li>
+                <li>Certified Strength &amp; Conditioning Specialist (CSCS)</li>
+                <li>Certified Menopause Coaching Specialist</li>
+                <li>Experienced Registered Yoga Teacher (E-RYT)</li>
+            </ul>
+        </div>
+
+        <!-- Clients -->
+        <div class="mt-12 border-t-2 pt-10" style="border-color: #e63946;">
+            <h2 class="font-serif text-xl font-bold sm:text-2xl mb-6">Clients &amp; Organizations</h2>
+            <p class="text-lg mb-4">I've worked with teams and leaders at:</p>
+            <p class="text-lg text-gray-600">Goldman Sachs · LVMH · Virgin Pulse · Coca-Cola · World Bank Group · SAP · Wells Fargo · Fidelity Investments · Equinox · The Core Club · LA Galaxy · Villanova University · National Parks Service · Guardian Insurance · American Family Insurance</p>
+        </div>
+
+        <!-- Media -->
+        <div class="mt-12 border-t-2 pt-10" style="border-color: #e63946;">
+            <h2 class="font-serif text-xl font-bold sm:text-2xl mb-6">Media &amp; Publications</h2>
+            <p class="text-lg text-gray-600">Oprah.com · Mindful Magazine · Thrive Global · Good Housekeeping · Huffington Post · Redbook · Shape · Self · Men's Fitness · Billboard</p>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-12 border-t-2 pt-10 pb-16" style="border-color: #e63946;">
+            <h2 class="font-serif text-xl font-bold sm:text-2xl mb-4">Ready to begin?</h2>
+            <p class="text-lg mb-8">If something in my work speaks to you, here are a few ways to begin.</p>
+            <div class="flex flex-wrap gap-4">
+                <a href="/coaching" class="inline-flex items-center justify-center font-serif font-bold text-white rounded-full text-sm transition-colors" style="background-color: #e63946; padding: 0.6rem 1.5rem;">Explore Coaching</a>
+                <a href="/speaking" class="inline-flex items-center justify-center font-serif font-bold text-white rounded-full text-sm transition-colors" style="background-color: #e63946; padding: 0.6rem 1.5rem;">Explore Speaking</a>
+                <a href="https://carabradley.substack.com" target="_blank" class="inline-flex items-center justify-center font-serif font-bold text-white rounded-full text-sm transition-colors" style="background-color: #e63946; padding: 0.6rem 1.5rem;">Subscribe to Sparks</a>
+            </div>
+        </div>
+
+    </div>
+</BaseLayout>

@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import speakerImage from '../assets/images/speaker.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Speaking" description="Keynote speaker Cara Bradley helps women leaders navigate midlife with confidence, clarity, and performance. Book Cara for your next event." showHeader={false}>
+    <div class="mx-auto w-full max-w-3xl px-4 md:px-8">
+
+        <h1 class="font-serif text-3xl font-bold sm:text-5xl mb-10" style="color: #e63946;">
+            Keynote Speaker.<br />Champion of Midlife Women.
+        </h1>
+
+        <Image
+            src={speakerImage}
+            alt="Cara Bradley speaking"
+            width={720}
+            height={480}
+            class="w-full mb-10 object-cover"
+            style="border: 3px solid #e63946;"
+        />
+
+        <p class="text-lg mb-4">I speak about midlife as a powerful stage of life and work, one that can bring more confidence, clarity, and purpose.</p>
+
+        <p class="text-lg mb-4">My talks address the real changes happening in body and mind during midlife, with practical tools that support well-being and performance.</p>
+
+        <p class="text-lg mb-10">Through humor, grit, and science-backed strategies, I help women leaders move through midlife with more strength, clarity, and confidence.</p>
+
+        <!-- Download Button -->
+        <div class="mb-12">
+            <a
+                href="/Cara-Bradley-Speaker-Sheet.pdf"
+                target="_blank"
+                class="inline-flex items-center justify-center font-serif font-bold text-white rounded-full text-sm transition-colors"
+                style="background-color: #e63946; padding: 0.6rem 1.5rem;"
+            >
+                Download Speaker Page →
+            </a>
+        </div>
+
+        <!-- Most Requested Talks -->
+        <div class="mb-12 border-t-2 pt-10" style="border-color: #e63946;">
+            <h2 class="mb-8 font-serif text-xl font-bold sm:text-2xl">Most Requested Talks</h2>
+
+            <div class="mb-8 border-l-4 pl-6" style="border-color: #e63946;">
+                <h3 class="font-serif text-lg font-bold mb-1">Navigating Menopause &amp; Midlife Changes</h3>
+                <p class="text-lg italic mb-1">Take charge of your health without stepping back.</p>
+                <p class="text-lg text-gray-600">Advocate for your well-being and stay on your game.</p>
+            </div>
+
+            <div class="mb-8 border-l-4 pl-6" style="border-color: #e63946;">
+                <h3 class="font-serif text-lg font-bold mb-1">From Busy Me to Best Me</h3>
+                <p class="text-lg italic mb-1">Beat burnout, brain fog, and blues.</p>
+                <p class="text-lg text-gray-600">Use evidence-based strategies and common sense to feel strong, calm, and clear.</p>
+            </div>
+
+            <div class="mb-8 border-l-4 pl-6" style="border-color: #e63946;">
+                <h3 class="font-serif text-lg font-bold mb-1">Step Up, Not Back in Midlife</h3>
+                <p class="text-lg italic mb-1">Lead with conviction. You're not done yet.</p>
+                <p class="text-lg text-gray-600">Build a more confident mindset and own your power.</p>
+            </div>
+        </div>
+
+        <p class="text-lg mb-12">Designed to inspire and activate, these talks are ideal for main stages, breakout sessions, virtual events, and women's leadership programs.</p>
+
+        <!-- Testimonials -->
+        <div class="mb-12 border-t-2 pt-10" style="border-color: #e63946;">
+            <h2 class="mb-8 font-serif text-xl font-bold sm:text-2xl">What people say:</h2>
+
+            <div class="mb-8 border-l-4 pl-6" style="border-color: #e63946;">
+                <p class="text-lg italic mb-2">"Cara's enthusiasm for helping others feel alive and engaged touched our women leaders, boosting our commitment to be balanced and steady at work and home."</p>
+                <p class="text-lg font-bold">Susanne Svizeny, Executive Vice President — Wells Fargo</p>
+            </div>
+
+            <div class="mb-8 border-l-4 pl-6" style="border-color: #e63946;">
+                <p class="text-lg italic mb-2">"Inspiring and actionable! Cara Bradley offered us a fresh spin on how to be our best."</p>
+                <p class="text-lg font-bold">Cristina Hug, Vice President — Goldman Sachs</p>
+            </div>
+
+            <div class="mb-8 border-l-4 pl-6" style="border-color: #e63946;">
+                <p class="text-lg italic mb-2">"Cara left a lasting impression on me and my colleagues. Her presentation was dynamic, insightful, and relevant."</p>
+                <p class="text-lg font-bold">Sara Wang, Senior Policy Officer — World Bank Group</p>
+            </div>
+        </div>
+
+        <!-- Clients -->
+        <div class="mb-12 border-t-2 pt-10" style="border-color: #e63946;">
+            <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Organizations I've worked with:</h2>
+            <p class="text-lg text-gray-600">Goldman Sachs · LVMH · Virgin Pulse · Coca-Cola · World Bank Group · SAP · Morgan Lewis · Orrick · Wells Fargo · Fidelity Investments · Equinox · The Core Club · LA Galaxy · Villanova University · Intuit · National Parks Service · American Family Insurance · Consumer Electronics Show · International Coaches Federation</p>
+        </div>
+
+        <!-- CTA -->
+        <div class="border-t-2 pt-8 pb-16" style="border-color: #e63946;">
+            <h2 class="font-serif text-xl font-bold sm:text-2xl mb-4">Bring Cara to Your Event</h2>
+            <p class="text-lg mb-8">If you're looking for a speaker who can connect with women in a real, grounded, and energizing way, let's talk about your event.</p>
+            <a
+                href="/contact"
+                class="inline-flex items-center justify-center font-serif font-bold text-white rounded-full text-sm transition-colors"
+                style="background-color: #e63946; padding: 0.6rem 1.5rem;"
+            >
+                Inquire About Speaking →
+            </a>
+        </div>
+
+    </div>
+</BaseLayout>
