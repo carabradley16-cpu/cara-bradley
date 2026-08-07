@@ -6,7 +6,6 @@ import Hero from '../components/Hero.astro';
 import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Fetch latest 2 posts from Substack RSS
 let posts: Array<{title: string, link: string, date: string, description: string, image: string}> = [];
 try {
     const response = await fetch('https://carabradley.substack.com/feed');
@@ -24,68 +23,42 @@ try {
         const descImage = description.match(/<img[^>]+src="([^"]+)"/)?.[1] || '';
         const image = enclosureImage || mediaImage || descImage || '';
         const cleanDesc = description.replace(/<[^>]*>/g, '').trim().slice(0, 120) + '...';
-        const date = pubDate ? new Date(pubDate).toLocaleDateString('en-US', {
-            year: 'numeric', month: 'long', day: 'numeric'
-        }) : '';
+        const date = pubDate ? new Date(pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
         return { title, link, date, description: cleanDesc, image };
     });
 } catch (e) {
     console.error('Failed to fetch Substack RSS:', e);
 }
 ---
-
 <BaseLayout description="Cara Bradley is a mind-body teacher, author, and keynote speaker helping people feel strong, calm, and clear. Based in Maine.">
     <div class="mx-auto w-full max-w-3xl px-4 md:px-8">
         <Hero {...siteConfig.hero} />
     </div>
-
-    <!-- Intro Section - white -->
     <div class="w-full py-16">
         <div class="mx-auto max-w-3xl px-4 md:px-8">
-            <p class="text-lg">My writing, coaching, and speaking come from over 40 years of teaching mental and physical disciplines. I help people see old patterns more clearly and trust the deeper intelligence beneath stories, beliefs, and conditioning. This is the work of waking up to what is already whole and free.</p>
+            <p class="text-lg">I've spent four decades teaching mind-body practices. I'm still learning. I've come to believe that freedom doesn't come from doing more. It comes from waking up from the stories, beliefs, and patterns we accumulate over a lifetime. That process of awakening shapes everything I do.</p>
         </div>
     </div>
-
-    <!-- Coaching Section - light gray -->
     <div class="w-full py-16" style="background-color: #f7f7f7;">
         <div class="mx-auto max-w-3xl px-4 md:px-8">
-            <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Coaching</h2>
-            <p class="mb-4 text-lg">You know what needs to change.</p>
-            <p class="mb-4 text-lg">You're just not doing it consistently.</p>
-            <p class="mb-4 text-lg">That is where coaching starts.</p>
-            <p class="mb-4 text-lg">Coaching brings honesty, accountability, clear action, and the support to make change last.</p>
-            <p class="mb-8 text-lg">You change how you feel by changing what you do.</p>
-            <Button href="/coaching">Explore coaching</Button>
+            <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Start Here</h2>
+            <p class="mb-8 text-lg">The best way to begin this work with me is to subscribe to Sparked. A small shift in the morning can change the course of your whole day.</p>
+            <form action="https://carabradley.substack.com/subscribe" method="get" target="_blank" class="flex flex-col sm:flex-row gap-4">
+                <input type="email" name="email" required placeholder="Your email address" class="flex-1 px-4 py-3 text-lg focus:outline-none" style="border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa;" />
+                <button type="submit" class="px-5 py-1.5 font-serif font-bold text-white bg-[#e63946] border border-[#e63946] rounded-full transition-colors hover:bg-[#c1121f]">Subscribe</button>
+            </form>
         </div>
     </div>
-
-    <!-- Speaking Section - white -->
-    <div class="w-full py-16">
-        <div class="mx-auto max-w-3xl px-4 md:px-8">
-            <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Speaking</h2>
-            <p class="mb-4 text-lg">I speak about midlife as a powerful stage of life and work, one that can bring more confidence, clarity, and purpose.</p>
-            <p class="mb-8 text-lg">My talks address the real changes happening in body and mind, with practical tools that support well-being and performance.</p>
-            <Button href="/speaking">Learn about speaking</Button>
-        </div>
-    </div>
-
-    <!-- Writing Section - light gray -->
     <div class="w-full py-16" style="background-color: #f7f7f7;">
         <div class="mx-auto max-w-3xl px-4 md:px-8">
             <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Writing</h2>
-            <p class="mb-12 text-lg">I write Sparks, short morning reminders to help you meet your day feeling clearer, more grounded, and more confident.</p>
+            <p class="mb-12 text-lg">I write Sparks. Short messages about waking up. Two days a week.</p>
             {posts.length > 0 ? (
                 posts.map((post) => (
                     <div class="mb-10 pb-10 border-b border-gray-200">
                         <a href={post.link} target="_blank" class="group">
                             {post.image && post.image.startsWith('https://substackcdn') && (
-                                <img
-                                    src={post.image}
-                                    alt={post.title}
-                                    class="w-full mb-4 object-cover"
-                                    loading="lazy"
-                                    style="max-height: 200px;"
-                                />
+                                <img src={post.image} alt={post.title} class="w-full mb-4 object-cover" loading="lazy" style="max-height: 200px;" />
                             )}
                             <h3 class="font-serif text-xl font-bold mb-2 group-hover:underline" style="color: #e63946;">{post.title}</h3>
                         </a>
@@ -101,19 +74,26 @@ try {
             </div>
         </div>
     </div>
-
-    <!-- Book Section - white -->
+    <div class="w-full py-16">
+        <div class="mx-auto max-w-3xl px-4 md:px-8">
+            <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Watch</h2>
+            <div class="mb-8" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                <iframe
+                    src="https://www.youtube.com/embed/videoseries?list=PLJnxqkVe9SjQjdayqY5pafxRjlaUJLK3o&rel=0"
+                    title="Sparked with Cara Bradley"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+                ></iframe>
+            </div>
+            <Button href="/listen-and-watch">All episodes & videos</Button>
+        </div>
+    </div>
     <div class="w-full py-16">
         <div class="mx-auto max-w-3xl px-4 md:px-8">
             <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Book</h2>
-            <div class="flex gap-8 items-start">
-                <Image
-                    src={bookCover}
-                    alt="On The Verge by Cara Bradley"
-                    width={180}
-                    height={270}
-                    class="shrink-0"
-                />
+            <div class="flex flex-col gap-6 items-start sm:flex-row sm:gap-8">
+                <Image src={bookCover} alt="On The Verge by Cara Bradley" width={180} height={270} class="w-32 h-auto shrink-0 sm:w-[180px]" />
                 <div>
                     <p class="mb-4 text-lg">I'm the author of <em>On The Verge</em>, a book about waking up, showing up, and feeling more alive.</p>
                     <p class="mb-8 text-lg">It continues to shape the way I write, speak, and coach.</p>
@@ -121,18 +101,20 @@ try {
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- Start Here Section - light gray -->
-    <div class="w-full py-16" style="background-color: #f7f7f7;">
+    </div><div class="w-full py-16">
         <div class="mx-auto max-w-3xl px-4 md:px-8">
-            <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Start Here</h2>
-            <p class="mb-8 text-lg">The best way to begin this work with me is to subscribe to Sparked. A small shift in the morning can change the course of your whole day.</p>
-            <form action="https://carabradley.substack.com/subscribe" method="get" target="_blank" class="flex flex-col sm:flex-row gap-4">
-                <input type="email" name="email" required placeholder="Your email address" class="flex-1 px-4 py-3 text-lg focus:outline-none" style="border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa;" />
-                <button type="submit" class="px-5 py-1.5 font-serif font-bold text-white bg-[#e63946] border border-[#e63946] rounded-full transition-colors hover:bg-[#c1121f]">Subscribe</button>
-            </form>
+            <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Coaching</h2>
+            <p class="mb-8 text-lg">I bring honesty, accountability, and clear action to help you change how you feel by changing what you do.</p>
+            <Button href="/coaching">Explore coaching</Button>
         </div>
     </div>
-
+    <div class="w-full py-16" style="background-color: #f7f7f7;">
+        <div class="mx-auto max-w-3xl px-4 md:px-8">
+            <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Speaking</h2>
+            <p class="mb-4 text-lg">I speak about midlife as a powerful stage of life and work, one that can bring more confidence, clarity, and purpose.</p>
+            <p class="mb-8 text-lg">My talks address the real changes happening in body and mind, with practical tools that support well-being and performance.</p>
+            <Button href="/speaking">Learn about speaking</Button>
+        </div>
+    </div>
+    
 </BaseLayout>

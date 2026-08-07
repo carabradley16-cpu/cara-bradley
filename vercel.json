@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/feed/podcast",
+      "destination": "https://feeds.blubrry.com/feeds/ontheverge.xml",
+      "permanent": true
+    },
+    {
+      "source": "/feed/podcast/",
+      "destination": "https://feeds.blubrry.com/feeds/ontheverge.xml",
+      "permanent": true
+    }
+  ]
+}

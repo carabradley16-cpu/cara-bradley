@@ -2,35 +2,66 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Coaching" description="Mind-body coaching with Cara Bradley — one-on-one and small group programs for people ready to break patterns and move forward." showHeader={false}>
-    <div class="mx-auto w-full max-w-3xl px-4 md:px-8">
-        <h1 class="font-serif text-3xl font-bold sm:text-5xl mb-10" style="color: #e63946;">Coaching</h1>
-
-        <p class="text-lg mb-4">You know what needs to change.</p>
-        <p class="text-lg mb-4">You're just not doing it consistently.</p>
-        <p class="text-lg mb-4">That is where coaching starts.</p>
-        <p class="text-lg mb-10 pb-10 border-b-2" style="border-color: #e63946;">Coaching brings honesty, accountability, clear action, and the support to make change last. You change how you feel by changing what you do.</p>
-
-        <h2 class="mb-4 font-serif text-xl font-bold sm:text-2xl">How I work</h2>
-        <p class="text-lg mb-4">I work with people one-on-one and in small groups.</p>
-        <p class="text-lg mb-10">Our work is grounded, practical, and focused on helping you apply what you already know without forcing change or adding more pressure.</p>
-
-        <p class="text-lg mb-4">People often come to coaching when they feel stuck or scattered, are carrying too much responsibility, are moving through a transition, or want to move forward with more steadiness and trust.</p>
-
-        <p class="text-lg mb-4">This is not therapy. It is not motivation.</p>
-        <p class="text-lg mb-10">It is a collaborative process that helps you see more clearly and act with intention.</p>
-
-        <!-- CTA -->
-        <div class="border-t-2 pt-8 pb-16" style="border-color: #e63946;">
-            <h2 class="font-serif text-xl font-bold sm:text-2xl mb-4">Ready to explore working together?</h2>
-            <p class="text-lg mb-8">If this speaks to where you are, the next step is a simple conversation to see if working together makes sense. Browse my current offerings and book a call below.</p>
-            <a
-                href="https://paperbell.me/cara-bradley"
-                target="_blank"
-                class="inline-flex items-center justify-center font-serif font-bold text-white rounded-full text-sm transition-colors"
-                style="background-color: #e63946; padding: 0.6rem 1.5rem;"
-            >
-                View Coaching Offerings →
-            </a>
+    <div class="mx-auto w-full max-w-5xl px-4 py-10 md:px-8">
+        <!-- Image row: sized to left column only, doesn't affect where headings below start -->
+        <div class="grid grid-cols-1 gap-x-16 sm:grid-cols-2">
+            <img src="/coaching-headshot.jpg" alt="Cara Bradley" class="mb-6 w-48 aspect-[3/4] object-cover object-[center_75%] sm:w-72" style="border: 3px solid #e63946;" />
         </div>
+
+        <hr class="my-10" style="border-top: 2px solid #e63946;" />
+
+        <!-- Main content row: both columns start level here -->
+        <div class="grid grid-cols-1 gap-x-16 gap-y-14 sm:grid-cols-2">
+            <!-- Left column: Coaching Topics, then Experience -->
+            <div>
+                <h2 class="mb-4 font-serif text-xl font-bold sm:text-2xl">Coaching Topics</h2>
+                <ul class="list-disc space-y-2 pl-5 text-lg">
+                    <li>Waking up from unconscious patterns</li>
+                    <li>Reclaiming your time and energy</li>
+                    <li>Radical self-honesty</li>
+                    <li>Letting go of old stories</li>
+                    <li>Establishing steady daily practices</li>
+                    <li>Trusting your own deeper intelligence</li>
+                    <li>Accessing greater creativity and expression</li>
+                    <li>Finding purpose through reinvention</li>
+                    <li>Strength and clarity in body and mind</li>
+                    <li>Cultivating an intentional life</li>
+                </ul>
+
+                <h2 class="mt-14 mb-4 font-serif text-xl font-bold sm:text-2xl">Experience</h2>
+                <p class="mb-4 text-lg">I've studied yoga, meditation, and other wisdom traditions for over 30 years, driven by a deep curiosity about what helps us feel more energized, engaged, and fully alive. I've learned that freedom and joy don't come from doing more. They come from waking up from the stories, beliefs, and patterns we accumulate over a lifetime, and experiencing ourselves as already whole and free. That process of awakening shapes everything I do, and now I help others learn to do the same.</p>
+                <p class="text-lg">My experience speaks through the work itself. As a pro for Team Rollerblade, I learned firsthand what discipline, consistency, and mastery require. I've spent decades in the mind-body space teaching mental and physical practices to hundreds of thousands of people, including training CEOs and pro athletes and 18 years as founder and director of Verge Yoga Center. I'm the author of On The Verge: Wake Up, Show Up, and Shine, published by New World Library, and was named one of the most powerful women in the mindfulness movement by Mindful Magazine.</p>
+            </div>
+
+            <!-- Right column: Single Session, red divider, Pack of Five -->
+            <div>
+                <h2 class="mb-4 font-serif text-xl font-bold sm:text-2xl">Single Session</h2>
+                <p class="mb-4 text-lg">Your mind opens. Something shifts. You see the path forward. Book a single 60-minute session to talk through what's getting in the way and zero in on the step that matters most.</p>
+                <a
+                    href="https://app.paperbell.com/checkout/packages/227756"
+                    target="_blank"
+                    class="inline-flex items-center justify-center self-start rounded-full px-5 py-1.5 font-serif font-bold leading-tight text-white transition-colors hover:bg-[#c1121f]"
+                    style="background-color: #e63946; border: 1px solid #e63946;"
+                >
+                    Book / $199
+                </a>
+
+                <hr class="my-10" style="border-top: 2px solid #e63946;" />
+
+                <h2 class="mb-4 font-serif text-xl font-bold sm:text-2xl">Pack of Five</h2>
+                <p class="mb-4 text-lg">Book a pack of five 60-minute sessions. With steady support and honest accountability, you'll have space to break through old patterns, stay consistent, and build real momentum.</p>
+                <p class="mb-4 text-lg">Includes availability by email between sessions, audio recordings, and opportunity for follow-up support after our work together.</p>
+                <a
+                    href="https://app.paperbell.com/checkout/packages/227759"
+                    target="_blank"
+                    class="inline-flex items-center justify-center self-start rounded-full px-5 py-1.5 font-serif font-bold leading-tight text-white transition-colors hover:bg-[#c1121f]"
+                    style="background-color: #e63946; border: 1px solid #e63946;"
+                >
+                    Book / $749
+                </a>
+            </div>
+        </div>
+
+        <hr class="mt-14" style="border-top: 2px solid #e63946;" />
     </div>
 </BaseLayout>
