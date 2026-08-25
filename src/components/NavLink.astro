@@ -5,6 +5,6 @@ const { href, class: className, ...props } = Astro.props;
 const { pathname } = Astro.url;
 const isActive = href === pathname || href === pathname.replace(/\/$/, '');
 ---
-<a class:list={[className, { 'underline decoration-1 underline-offset-2': isActive }]} href={href} style="color: #e63946;" {...props}>
+<a class:list={[className, { 'underline decoration-1 underline-offset-2': isActive }]} href={href} style="color: #c20530;" {...props}>
     <slot />
 </a>

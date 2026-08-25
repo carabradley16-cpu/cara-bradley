@@ -51,28 +51,28 @@ try {
                 href="https://www.youtube.com/@sparkedwithcara"
                 target="_blank"
                 class="inline-flex items-center font-serif font-bold text-white rounded-full transition-colors"
-                style="background-color: #e63946; padding: 0.75rem 2rem;"
+                style="background-color: #c20530; padding: 0.75rem 2rem;"
             >
                 Subscribe on YouTube →
             </a>
         </div>
 
         <!-- Podcast Section -->
-        <div class="border-t-2 pt-16" style="border-color: #e63946;">
+        <div class="border-t-2 pt-16" style="border-color: #c20530;">
             <h2 class="font-serif text-xl font-bold mb-6 sm:text-2xl">Sparked Podcast</h2>
             
 
             <div class="flex flex-wrap gap-4 mb-12">
-                <a href="https://itunes.apple.com/us/podcast/on-the-verge/id481290460" target="_blank" class="inline-flex items-center font-bold rounded-full px-5 py-2 transition-colors" style="border: 2px solid #e63946; color: #e63946;">Apple Podcasts</a>
-                <a href="https://open.spotify.com/show/6fzfIb4wx6gl4NAofZCuKZ" target="_blank" class="inline-flex items-center font-bold rounded-full px-5 py-2 transition-colors" style="border: 2px solid #e63946; color: #e63946;">Spotify</a>
-                <a href="https://music.amazon.com/podcasts/79502ef4-74c5-43f6-a144-9a8b7abbbd91/cara-bradley" target="_blank" class="inline-flex items-center font-bold rounded-full px-5 py-2 transition-colors" style="border: 2px solid #e63946; color: #e63946;">Amazon Music</a>
+                <a href="https://itunes.apple.com/us/podcast/on-the-verge/id481290460" target="_blank" class="inline-flex items-center font-bold rounded-full px-5 py-2 transition-colors" style="border: 2px solid #c20530; color: #c20530;">Apple Podcasts</a>
+                <a href="https://open.spotify.com/show/6fzfIb4wx6gl4NAofZCuKZ" target="_blank" class="inline-flex items-center font-bold rounded-full px-5 py-2 transition-colors" style="border: 2px solid #c20530; color: #c20530;">Spotify</a>
+                <a href="https://music.amazon.com/podcasts/79502ef4-74c5-43f6-a144-9a8b7abbbd91/cara-bradley" target="_blank" class="inline-flex items-center font-bold rounded-full px-5 py-2 transition-colors" style="border: 2px solid #c20530; color: #c20530;">Amazon Music</a>
             </div>
 
             {episodes.length > 0 ? (
                 episodes.map((episode) => (
                     <div class="mb-10 pb-10 border-b border-gray-200">
                         <a href={episode.link} target="_blank" class="group">
-                            <h3 class="font-serif text-xl font-bold mb-2 group-hover:underline" style="color: #e63946;">{episode.title}</h3>
+                            <h3 class="font-serif text-xl font-bold mb-2 group-hover:underline" style="color: #c20530;">{episode.title}</h3>
                         </a>
                         <div class="flex gap-4 text-sm text-gray-500 mb-3">
                             {episode.date && <span>{episode.date}</span>}
@@ -87,7 +87,7 @@ try {
                     </div>
                 ))
             ) : (
-                <p class="text-lg">Visit <a href="https://podcast.show/sparkedwithcara" target="_blank" style="color: #e63946;" class="hover:underline">Sparked Podcast</a> to listen to all episodes.</p>
+                <p class="text-lg">Visit <a href="https://podcast.show/sparkedwithcara" target="_blank" style="color: #c20530;" class="hover:underline">Sparked Podcast</a> to listen to all episodes.</p>
             )}
         </div>
 

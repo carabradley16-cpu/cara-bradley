@@ -5,7 +5,7 @@ type ButtonProps = HTMLAttributes<'button'> & { href?: never };
 type Props = ButtonProps | AnchorProps;
 const { href, class: className, ...rest } = Astro.props;
 const buttonClasses =
-    'inline-flex items-center justify-center px-5 py-1.5 font-serif font-bold leading-tight text-white bg-[#e63946] border border-[#e63946] rounded-full transition-colors hover:bg-[#c1121f]';
+    'inline-flex items-center justify-center px-5 py-1.5 font-serif font-bold leading-tight text-white bg-[#c20530] border border-[#c20530] rounded-full transition-colors hover:bg-[#c1121f]';
 ---
 {
     href ? (

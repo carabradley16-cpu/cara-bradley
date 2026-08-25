@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import bookCover from '../assets/images/ontheverge.png';
 import Button from '../components/Button.astro';
-import Hero from '../components/Hero.astro';
 import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -31,28 +30,26 @@ try {
 }
 ---
 <BaseLayout description="Cara Bradley is a mind-body teacher, author, and keynote speaker helping people feel strong, calm, and clear. Based in Maine.">
-    <div class="mx-auto w-full max-w-3xl px-4 md:px-8">
-        <Hero {...siteConfig.hero} />
-    </div>
     <div class="w-full py-16">
         <div class="mx-auto max-w-3xl px-4 md:px-8">
-            <p class="text-lg">I've spent four decades teaching mind-body practices. I'm still learning. I've come to believe that freedom doesn't come from doing more. It comes from waking up from the stories, beliefs, and patterns we accumulate over a lifetime. That process of awakening shapes everything I do.</p>
+            <p class="text-lg mb-6">You'd think after decades of teaching mind-body practices, I'd have this all figured out. But these days I feel more like a nobody than a somebody. More blank slate. More myself than ever.</p>
+            <p class="text-lg">I've come to believe that real freedom doesn't come from doing more. It comes from waking up from the stories, beliefs, and patterns we accumulate over a lifetime. That process of awakening shapes everything I do.</p>
         </div>
     </div>
     <div class="w-full py-16" style="background-color: #f7f7f7;">
         <div class="mx-auto max-w-3xl px-4 md:px-8">
             <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Start Here</h2>
-            <p class="mb-8 text-lg">The best way to begin this work with me is to subscribe to Sparked. A small shift in the morning can change the course of your whole day.</p>
+            <p class="mb-8 text-lg">The best way to begin is to subscribe to Sparked. New Spark every Tuesday, simple truths to wake up in a noisy world.</p>
             <form action="https://carabradley.substack.com/subscribe" method="get" target="_blank" class="flex flex-col sm:flex-row gap-4">
                 <input type="email" name="email" required placeholder="Your email address" class="flex-1 px-4 py-3 text-lg focus:outline-none" style="border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fafafa;" />
-                <button type="submit" class="px-5 py-1.5 font-serif font-bold text-white bg-[#e63946] border border-[#e63946] rounded-full transition-colors hover:bg-[#c1121f]">Subscribe</button>
+                <button type="submit" class="px-5 py-1.5 font-serif font-bold text-white bg-[#c20530] border border-[#c20530] rounded-full transition-colors hover:bg-[#c1121f]">Subscribe</button>
             </form>
         </div>
     </div>
     <div class="w-full py-16" style="background-color: #f7f7f7;">
         <div class="mx-auto max-w-3xl px-4 md:px-8">
             <h2 class="mb-6 font-serif text-xl font-bold sm:text-2xl">Writing</h2>
-            <p class="mb-12 text-lg">I write Sparks. Short messages about waking up. Two days a week.</p>
+            <p class="mb-12 text-lg">I write Sparks: simple truths that come straight from my life. New one every Tuesday.</p>
             {posts.length > 0 ? (
                 posts.map((post) => (
                     <div class="mb-10 pb-10 border-b border-gray-200">
@@ -60,7 +57,7 @@ try {
                             {post.image && post.image.startsWith('https://substackcdn') && (
                                 <img src={post.image} alt={post.title} class="w-full mb-4 object-cover" loading="lazy" style="max-height: 200px;" />
                             )}
-                            <h3 class="font-serif text-xl font-bold mb-2 group-hover:underline" style="color: #e63946;">{post.title}</h3>
+                            <h3 class="font-serif text-xl font-bold mb-2 group-hover:underline" style="color: #c20530;">{post.title}</h3>
                         </a>
                         {post.date && <p class="text-sm text-gray-500 mb-2">{post.date}</p>}
                         {post.description && <p class="text-lg text-gray-700">{post.description}</p>}

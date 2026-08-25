@@ -8,7 +8,7 @@ const { title, image, text, actions } = Astro.props;
 ---
 {
     (title || image?.src || text || (actions && actions.length > 0)) && (
-        <section class="mb-0 flex w-full flex-col gap-6 pb-10 sm:pb-16 border-b-2" style="border-color: #e63946;">
+        <section class="mb-0 flex w-full flex-col gap-6 pb-10 sm:pb-16 border-b-2" style="border-color: #c20530;">
             {title && <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>}
             {image?.src && (
                 <figure>
